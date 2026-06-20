@@ -1,0 +1,33 @@
+[project]
+name = "postgres-agent"
+version = "0.1.0"
+description = "LangChain SQL agent for PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain>=0.3.0",
+    "langgraph>=0.4.0",
+    "langchain[google-genai]>=0.3.0",
+    "psycopg[binary]>=3.2.0",
+    "pydantic-settings>=2.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+studio = [
+    "langgraph-cli[inmem]>=0.4.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+verify-db = "postgres_agent.cli:verify_main"
+run-agent = "postgres_agent.cli:run_main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["postgres_agent"]
